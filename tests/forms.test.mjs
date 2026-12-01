@@ -21,7 +21,7 @@ test('unknown form type is rejected', () => {
   assert.equal(validateSubmission({ formType: 'admin' }).ok, false);
 });
 test('volunteer multi-select accepts arrays and rejects unknown options', () => {
-  const base = { formType: 'volunteer', fullName: 'A', email: 'a@b.co', phone: '+234 801 000 0000', location: 'Akure', availability: 'Weekends only', ageConfirm: 'yes', consent: 'yes' };
+  const base = { formType: 'volunteer', fullName: 'A', email: 'a@b.co', phone: '+234 801 000 0000', location: 'South West', availability: 'Weekends only', ageConfirm: 'yes', consent: 'yes' };
   assert.equal(validateSubmission({ ...base, interests: ['Back to School Project'] }).ok, true);
   assert.equal(validateSubmission({ ...base, interests: ['Fake'] }).ok, false);
 });

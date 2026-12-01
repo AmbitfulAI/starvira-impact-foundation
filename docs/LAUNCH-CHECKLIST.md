@@ -8,7 +8,7 @@ On the website, bracketed placeholders are hidden until real details are entered
 | --- | --- |
 | Official email addresses (general, donations, safeguarding, privacy) | CMS: Site settings; document footers; email signature |
 | Telephone and WhatsApp numbers | CMS: Site settings; document footers |
-| Office street addresses in Akure and Akungba Akoko, and map links | CMS: Site settings > Offices |
+| Office street address and map link (optional) | CMS: Site settings > Offices |
 | Office hours | CMS: Site settings |
 | Registration status and CAC registration number | CMS: Site settings > Registration; document footers; receipts |
 | Bank name, account name, account number, Swift code | CMS: Site settings > Bank details; donation flyer; donation letter |

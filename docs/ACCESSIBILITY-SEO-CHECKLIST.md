@@ -20,7 +20,7 @@ Automated by `npm test`: one H1 per page, title and description on every page, a
 - [x] `sitemap.xml`, `robots.txt` (admin excluded), RSS feed
 - [x] Structured data: NGO, WebSite, Person (founder), Article (stories)
 - [ ] After launch: verify the site in Google Search Console and submit the sitemap
-- [ ] After launch: create a Google Business Profile for the Akure office
+- [ ] After launch: create a Google Business Profile once an office address is public
 
 ## Performance
 

@@ -10,7 +10,7 @@ imageAlt: ""
 summary: Helping children who are out of school, or at risk of leaving, return to the classroom with the materials, encouragement and follow-up they need to stay.
 problem: For many families, the cost of uniforms, books, writing materials and school levies arrives all at once. When money is short, children can miss the start of term, fall behind, and quietly drop out. A small, well-timed intervention can keep a child learning.
 beneficiaries:
-  - Primary and secondary school pupils from low-income households in Akure and Akungba Akoko
+  - Primary and secondary school pupils from low-income households
   - Children who have recently left school or are at risk of leaving
   - Parents and caregivers who need support navigating school enrolment
 activities:
@@ -33,7 +33,7 @@ indicators:
   - indicator: Parent and pupil satisfaction
     measure: Short feedback survey at the end of each term
 partners:
-  - Public and community schools in Ondo State
+  - Public and community schools
   - Parent teacher associations
   - Local businesses and corporate sponsors of school materials
   - Faith and community organisations

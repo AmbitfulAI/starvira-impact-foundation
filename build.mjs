@@ -135,7 +135,7 @@ async function main() {
   // ---------- Sitemap, robots, feed, manifest ----------
   const sitemapUrls = written.filter((p) => !p.endsWith('.html'));
   await writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((u) => `  <url><loc>${baseUrl}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-  await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+  await writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /studio/\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
   await mkdir(path.join(DIST, 'stories'), { recursive: true });
   await writeFile(path.join(DIST, 'stories/feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${baseUrl}/stories/</link><description>${esc(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 20).map((p) => `<item><title>${esc(p.title)}</title><link>${baseUrl}/stories/${p.slug}/</link><guid>${baseUrl}/stories/${p.slug}/</guid><pubDate>${p.date.toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('\n')}\n</channel></rss>\n`);
   await writeFile(path.join(DIST, 'site.webmanifest'), JSON.stringify({ name: site.name, short_name: site.shortName, start_url: '/', display: 'standalone', background_color: '#FCFAF5', theme_color: '#194D3E', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));

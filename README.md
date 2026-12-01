@@ -1,6 +1,6 @@
 # Starvira Impact Foundation website
 
-The official website of **Starvira Impact Foundation**, a community-led nonprofit in Akure and Akungba Akoko, Ondo State, Nigeria.
+The official website of **Starvira Impact Foundation**, a community-led nonprofit working across Nigeria.
 
 *Lighting Paths. Lifting Lives. Creating Impact.*
 

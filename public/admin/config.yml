@@ -4,7 +4,7 @@ backend:
   name: github
   repo: AmbitfulAI/starvira-impact-foundation
   branch: main
-  base_url: https://starvira-impact-foundation.vercel.app   # change when a custom domain is added
+  base_url: https://starviraimpactfoundation.org
   auth_endpoint: api/auth
   commit_messages:
     create: 'Add {{collection}} "{{slug}}"'
@@ -18,8 +18,8 @@ publish_mode: editorial_workflow
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
-site_url: https://starvira-impact-foundation.vercel.app
-display_url: https://starvira-impact-foundation.vercel.app
+site_url: https://starviraimpactfoundation.org
+display_url: https://starviraimpactfoundation.org
 locale: en
 
 collections:

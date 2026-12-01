@@ -10,7 +10,7 @@ imageAlt: ""
 summary: Community-led initiatives where residents identify priorities and work with the Foundation and partners to address them together.
 problem: Lasting change depends on community ownership. Projects designed far away often miss what matters most to residents, and support that ends abruptly can leave little behind.
 beneficiaries:
-  - Whole communities in Akure, Akungba Akoko and surrounding areas
+  - Whole communities in urban and rural areas across Nigeria
   - Community associations, youth groups and women's groups
   - Vulnerable households identified with community leaders
 activities:

@@ -5,7 +5,7 @@ author: starvira-team
 category: foundation-news
 image: /images/art/hero.svg
 imageAlt: ""
-summary: Who we are, why we exist, and the four areas where we intend to help children, women and families across Ondo State build brighter futures.
+summary: Who we are, why we exist, and the four areas where we intend to help children, women and families across Nigeria build brighter futures.
 sample: true
 draft: false
 ---
@@ -16,7 +16,7 @@ Our name brings together two ideas. A **star** speaks of light, hope and guidanc
 
 ## Where we are starting
 
-Our work begins in Akure and Akungba Akoko, in Ondo State. Starting close to home means we can listen carefully, build trust and learn what works before we grow.
+Our work reaches communities across Nigeria. We begin with a small number of communities so that we can listen carefully, build trust and learn what works before we grow.
 
 ## What we will focus on
 
