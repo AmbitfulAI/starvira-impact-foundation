@@ -142,23 +142,53 @@
       });
       data._elapsed = Date.now() - started;
       data._page = location.pathname;
-      var endpoint = form.getAttribute('action') || '/api/submit';
+      var primary = form.getAttribute('action') || '/api/submit/';
+      var alt = form.getAttribute('data-endpoint-alt') || '';
+      var endpoints = [primary];
+      try { if (alt && new URL(alt, location.href).href !== new URL(primary, location.href).href) endpoints.push(alt); } catch (e) {}
+      var payload = JSON.stringify(data);
       form.classList.add('is-loading'); if (submit) submit.disabled = true;
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+
+      // One attempt: resolves with {ok,status,body,json} or rejects on a network failure or timeout.
+      function attempt(url) {
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+        return fetch(url, { method: 'POST', mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: payload, signal: ctrl ? ctrl.signal : undefined })
+          .then(function (r) {
+            if (timer) clearTimeout(timer);
+            return r.text().then(function (t) {
+              var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+              return { ok: r.ok, status: r.status, body: j || {}, json: !!j };
+            });
+          }, function (err) { if (timer) clearTimeout(timer); throw err; });
+      }
+      // Try the site's own endpoint, then the main domain; retry a network failure once.
+      function send(i, retried) {
+        return attempt(endpoints[i]).then(function (res) {
+          // A non-JSON answer means this address does not run the form service: try the next one.
+          if (!res.json && i + 1 < endpoints.length) return send(i + 1, false);
+          return res;
+        }, function (err) {
+          if (i + 1 < endpoints.length) return send(i + 1, false);
+          if (!retried) return new Promise(function (ok) { setTimeout(ok, 1500); }).then(function () { return send(i, true); });
+          throw err;
+        });
+      }
+
+      send(0, false)
         .then(function (res) {
           if (res.ok) {
             setStatus('success', res.body.message || 'Thank you. Your message has been received.');
-            form.reset(); started = Date.now();
+            try { form.reset(); } catch (e) {}
+            started = Date.now();
             if (window.turnstile && form.querySelector('.cf-turnstile')) { try { window.turnstile.reset(); } catch (e) {} }
           } else {
-            if (res.body && res.body.errors) Object.keys(res.body.errors).forEach(function (k) { var el = form.elements[k]; if (el && el.nodeType === 1) showError(el, res.body.errors[k]); });
-            setStatus('error', (res.body && res.body.message) || 'Sorry, something went wrong. Please try again or contact us by email.');
+            try { if (res.body && res.body.errors) Object.keys(res.body.errors).forEach(function (k) { var el = form.elements[k]; if (el && el.nodeType === 1) showError(el, res.body.errors[k]); }); } catch (e) {}
+            setStatus('error', (res.body && res.body.message) || 'Sorry, something went wrong. Please try again or email us.');
           }
-        })
-        .catch(function () {
+        }, function () {
           var fallback = form.getAttribute('data-fallback-email');
-          setStatus('error', 'We could not send your message because the form service is unavailable.' + (fallback ? ' Please email ' + fallback + ' instead.' : ''));
+          setStatus('error', 'We could not reach our form service. Please check your internet connection and try again.' + (fallback ? ' You can also email ' + fallback + '.' : ''));
         })
         .then(function () { form.classList.remove('is-loading'); if (submit) submit.disabled = false; });
     });

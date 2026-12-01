@@ -74,7 +74,7 @@
     }
   ],
   "forms": {
-    "endpoint": "/api/submit",
+    "endpoint": "/api/submit/",
     "turnstileSiteKey": ""
   },
   "analytics": {

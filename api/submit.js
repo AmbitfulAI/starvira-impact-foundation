@@ -52,9 +52,35 @@ const SUCCESS = {
   newsletter: 'Thank you for subscribing. We will keep you updated on our work.',
 };
 
+// The site may be opened on www, on the vercel.app address or on a preview link, and all of them post here.
+function setCors(req, res) {
+  const origin = String(req.headers.origin || '');
+  res.setHeader('Access-Control-Allow-Origin', origin || '*');
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  res.setHeader('Access-Control-Max-Age', '86400');
+}
+
+// Without JavaScript the browser posts the form directly: answer with a small page instead of JSON.
+function wantsHtml(req) {
+  const accept = String(req.headers.accept || '');
+  const type = String(req.headers['content-type'] || '');
+  return !accept.includes('application/json') && (type.includes('form-urlencoded') || type.includes('multipart'));
+}
+function htmlPage(message, ok) {
+  const safe = String(message).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${ok ? 'Thank you' : 'Message not sent'} | Starvira Impact Foundation</title><style>body{font-family:system-ui,sans-serif;background:#faf7f0;color:#1f3a2e;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}main{max-width:520px}h1{font-family:Georgia,serif;font-weight:500}a{color:#1f3a2e}</style></head><body><main><h1>${ok ? 'Thank you' : 'Your message was not sent'}</h1><p>${safe}</p><p><a href="/">Return to the website</a></p></main></body></html>`;
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ message: 'Method not allowed.' }); }
+  setCors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST, OPTIONS'); return res.status(405).json({ message: 'Method not allowed.' }); }
+  if (wantsHtml(req)) {
+    res.json = (obj) => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.send(htmlPage(obj && obj.message, res.statusCode < 300)); };
+  }
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
   if (rateLimited(ip)) return res.status(429).json({ message: 'Too many submissions. Please wait a minute and try again.' });
 
