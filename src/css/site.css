@@ -368,3 +368,4 @@ fieldset.field legend { padding: 0; margin-bottom: .8rem; }
 .story p { margin: 0 0 1.2em; }
 .story > p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 3.6em; line-height: .9; padding: .08em .12em 0 0; color: var(--forest); }
 [data-theme="dark"] .story > p:first-child::first-letter { color: var(--gold-soft); }
+.gallery-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
