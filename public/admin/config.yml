@@ -183,14 +183,22 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Role, name: role, widget: string }
+          - { label: Page label, name: pageLabel, widget: string }
+          - { label: Page title, name: title, widget: string }
           - { label: Introduction, name: intro, widget: text }
-          - { label: Biography, name: biography, widget: text }
-          - { label: Founder's story, name: story, widget: text }
-          - { label: Commitments, name: commitments, widget: list }
+          - { label: Opening quote, name: pullquote, widget: text }
+          - { label: Quote on the home page, name: homeQuote, widget: string }
+          - { label: Biography, name: biography, widget: text, required: false }
           - { label: LinkedIn URL, name: linkedin, widget: string, required: false }
+          - { label: "Founder's story", name: body, widget: markdown }
+          - { label: Closing line, name: closing, widget: string }
           - { label: Signature name, name: signature, widget: string }
-          - { label: Message status, name: messageStatus, widget: select, options: [draft, approved] }
-          - { label: Founder's message, name: body, widget: markdown }
+          - { label: Signature title, name: signatureRole, widget: string }
+          - { label: Signature tagline, name: signatureTagline, widget: string }
+          - { label: Call to action heading, name: ctaTitle, widget: string }
+          - { label: Call to action text, name: ctaText, widget: text }
+          - { label: Call to action note, name: ctaNote, widget: string }
+          - { label: Status, name: messageStatus, widget: select, options: [draft, approved] }
       - name: authors
         label: Authors
         file: content/authors.json

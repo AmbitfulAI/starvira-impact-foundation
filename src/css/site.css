@@ -349,3 +349,22 @@ fieldset.field legend { padding: 0; margin-bottom: .8rem; }
 .mt-l { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .error-page { min-height: 55vh; display: grid; place-items: center; text-align: center; }
 @media print { .site-header, .site-footer, .btn, .share { display: none !important; } }
+
+/* Founder's story */
+.story-lede { font-family: var(--serif); font-size: clamp(1.55rem, 2.6vw, 2.15rem); line-height: 1.32; color: var(--head); margin: 0 0 2.8rem; padding-bottom: 2.2rem; border-bottom: 1px solid var(--line-2); }
+.story h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.75rem); margin: 3.4rem 0 1.1rem; padding-top: 1.4rem; position: relative; }
+.story h3::before { content: ""; position: absolute; top: 0; left: 0; width: 2.4rem; height: 1px; background: var(--gold); }
+.story ul { list-style: none; padding: 0; margin: 1.6rem 0; }
+.story ul li { padding: .9rem 0; border-bottom: 1px solid var(--line); margin: 0; }
+.story ul li:first-child { border-top: 1px solid var(--line); }
+.story ul a { color: var(--head); text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.signoff { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line-2); }
+.signoff p { margin: 0 0 .25rem; }
+.signoff .sig { font-family: var(--serif); font-style: italic; font-size: 1.75rem; color: var(--head); margin: .6rem 0 .3rem; }
+.signoff .tagline { margin-top: 1rem; font-family: var(--serif); font-style: italic; color: var(--gold); }
+.founder-cta h2 { max-width: 16em; }
+.founder-cta .actions { flex-wrap: wrap; }
+.founder-cta .cta-note { margin-top: 2.2rem; font-family: var(--serif); font-style: italic; opacity: .85; }
+.story p { margin: 0 0 1.2em; }
+.story > p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 3.6em; line-height: .9; padding: .08em .12em 0 0; color: var(--forest); }
+[data-theme="dark"] .story > p:first-child::first-letter { color: var(--gold-soft); }
