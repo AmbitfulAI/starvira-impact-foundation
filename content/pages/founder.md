@@ -10,7 +10,7 @@ biography: "[Professional biography to be provided by Jumoke O. Kolade: educatio
 linkedin: ""
 closing: With love, gratitude and purpose,
 signature: Jumoke O. Kolade
-signatureRole: Founder, Starvira Impact Foundation (SIF)
+signatureRole: Founder and Executive Director, Starvira Impact Foundation (SIF)
 signatureTagline: Lighting paths, lifting lives & creating impact.
 ctaTitle: Someone's tomorrow could begin with your kindness today.
 ctaText: You do not have to change the whole world to change someone's world. Join us in creating opportunities, restoring hope and transforming lives.
@@ -20,7 +20,7 @@ messageStatus: approved
 
 I learned about generosity long before I knew what philanthropy meant. In fact, growing up, I probably could not even pronounce the word. But I understood what it meant to share a meal, extend a helping hand and make someone feel that they mattered.
 
-My name is Jumoke O. Kolade, Founder of Starvira Impact Foundation, and this is the story of how a lifelong passion for helping others became a mission bigger than myself.
+My name is Jumoke O. Kolade, Founder and Executive Director of Starvira Impact Foundation, and this is the story of how a lifelong passion for helping others became a mission bigger than myself.
 
 ### Where it all began
 
